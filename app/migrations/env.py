@@ -11,13 +11,18 @@ from alembic import context
 # Импорты проекта
 sys.path.insert(0, dirname(dirname(dirname(abspath(__file__)))))
 
-from app.database import Base, DATABASE_URL
+from app.database import Base
+from app.config import settings
 from app.hotels.models import Hotels
+from app.bookings.models import Bookings
+from app.users.models import Users
+from app.rooms.models import Rooms
+
 
 config = context.config
 
 # Чистый URL без ?async_fallback=True
-config.set_main_option("sqlalchemy.url", DATABASE_URL)
+config.set_main_option("sqlalchemy.url", settings.DATABASE_URL)
 
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)

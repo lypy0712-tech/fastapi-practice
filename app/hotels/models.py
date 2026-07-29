@@ -9,6 +9,6 @@ class Hotels(Base):
     id : Mapped[int] = mapped_column(primary_key= True)
     name : Mapped[str]
     location : Mapped[str]
-    services : Mapped[dict[str, Any] | None] = mapped_column(JSON)
-    room_quantity : Mapped[int]
+    services : Mapped[list | None] = mapped_column(JSON)
+    rooms_quantity : Mapped[int]
     image_id : Mapped[int | None]
