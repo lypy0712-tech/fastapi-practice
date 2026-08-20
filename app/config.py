@@ -1,24 +1,29 @@
 from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic import SecretStr
 
 BASE_PATH = Path(__file__).resolve().parent.parent
 ENV_PATH = BASE_PATH / ".env"
 
 class Settings(BaseSettings):
-    DB_HOST : str
-    DB_PORT : int
-    DB_USER : str
-    DB_PASS : str
-    DB_NAME : str
-
-    @property
-    def DATABASE_URL(self) -> str:
-        return f"postgresql+asyncpg://{self.DB_USER}:{self.DB_PASS}@{self.DB_HOST}:{self.DB_PORT}/{self.DB_NAME}"
+    db_host : str
+    db_port : int
+    db_user : str
+    db_pass : SecretStr
+    db_name : str
 
     model_config = SettingsConfigDict(
         env_file=ENV_PATH,
         env_file_encoding="utf-8",
         extra="ignore"
     )
+
+    
+    @property
+    def DATABASE_URL(self) -> str:
+        return(
+            f"postgresql+asyncpg://{self.db_user}:{self.db_pass.get_secret_value()}@"
+            f"{self.db_host}:{self.db_port}/{self.db_name}"
+        )
         
 settings = Settings()

@@ -1,6 +1,6 @@
 from datetime import date
 from app.database import Base
-from sqlalchemy import JSON, ForeignKey, Computed, Integer
+from sqlalchemy import ForeignKey, Computed, Integer
 from sqlalchemy.orm import Mapped, mapped_column
 
 class Bookings(Base):
