@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException, status, Depends
 
 from .dao import BookingsDAO
-from .schemas import BookingResponse,BookingFilter, BookingFilterResponse
+from .schemas import BookingResponse,BookingFilter
 from .models import Bookings
 
 router = APIRouter(

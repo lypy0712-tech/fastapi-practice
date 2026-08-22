@@ -11,12 +11,15 @@ class Settings(BaseSettings):
     db_user : str
     db_pass : SecretStr
     db_name : str
-
+    
     model_config = SettingsConfigDict(
         env_file=ENV_PATH,
         env_file_encoding="utf-8",
         extra="ignore"
     )
+
+    secret_code: str
+    algorithm: str
 
     
     @property
